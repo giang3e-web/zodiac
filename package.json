@@ -1,0 +1,14 @@
+{
+  "name": "zodiac",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Website nội dung Tarot (78 lá) và 12 cung Hoàng đạo bằng tiếng Việt, HTML tĩnh không cần thư viện.",
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "check": "node scripts/check.mjs"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
