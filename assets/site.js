@@ -4,8 +4,8 @@
   'use strict';
 
   function norm(s) {
-    return String(s).normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/g, 'd').replace(/Đ/g, 'D')
-      .toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
+    return String(s).normalize('NFD').replace(/[\u0300-\u036f\u064b-\u0652]/g, '').replace(/đ/g, 'd').replace(/Đ/g, 'D')
+      .toLowerCase().replace(/[^\p{L}\p{N}\p{M}]+/gu, ' ').trim();
   }
   function readJson(sel) {
     var el = document.querySelector(sel);
@@ -41,14 +41,15 @@
       // Khớp cụm từ ở đầu một từ, ví dụ "an si" khớp "Ẩn Sĩ" nhưng không khớp "than sinh".
       var text = ' ' + (t.getAttribute('data-search') || '');
       var okGroup = activeGroup === 'all' || t.getAttribute('data-group') === activeGroup;
-      var okText = !q || text.indexOf(' ' + q) !== -1;
+      // Tiếng Trung, Nhật, Hàn, Ả Rập không tách từ như chữ Latinh nên khớp ở mọi vị trí.
+      var okText = !q || text.indexOf((/[a-z0-9]/.test(q) ? ' ' : '') + q) !== -1;
       t.hidden = !(okGroup && okText);
       if (!t.hidden) shown++;
     });
     sections.forEach(function (s) {
       s.hidden = !s.querySelector('[data-card]:not([hidden])');
     });
-    if (count) count.textContent = q || activeGroup !== 'all' ? 'Đang hiện ' + shown + ' trên ' + tiles.length + ' lá.' : '';
+    if (count) count.textContent = q || activeGroup !== 'all' ? (count.getAttribute('data-count-text') || 'Đang hiện {n} trên {t} lá.').replace('{n}', shown).replace('{t}', tiles.length) : '';
   }
   if (filter) filter.addEventListener('input', applyFilter);
   groupBtns.forEach(function (b) {
@@ -57,6 +58,13 @@
       groupBtns.forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); });
       applyFilter();
     });
+  });
+
+  // ---- Đổi ngôn ngữ ----
+  var switcher = document.querySelector('[data-lang-switch]');
+  if (switcher) switcher.addEventListener('change', function () {
+    try { localStorage.setItem('tarot-lang', switcher.selectedOptions[0].lang); } catch (err) { /* không sao */ }
+    window.location.href = switcher.value;
   });
 
   // ---- Rút ngẫu nhiên một lá ----
@@ -81,18 +89,19 @@
       var day = Number(finder.elements.day.value);
       var month = Number(finder.elements.month.value);
       if (day > daysInMonth(month)) {
-        out.textContent = 'Tháng ' + month + ' không có ngày ' + day + '.';
+        out.textContent = finder.getAttribute('data-invalid') || 'Tháng ' + month + ' không có ngày ' + day + '.';
         return;
       }
       var s = signForDate(signs, month, day);
       out.textContent = '';
       if (!s) return;
-      out.appendChild(document.createTextNode('Ngày ' + day + '/' + month + ' thuộc cung '));
+      var parts = (finder.getAttribute('data-result') || 'Ngày ' + day + '/' + month + ' thuộc cung {s}.').split('{s}');
+      out.appendChild(document.createTextNode(parts[0]));
       var a = document.createElement('a');
       a.href = s.href;
       a.textContent = s.vi + ' ' + s.symbol + '\uFE0E';
       out.appendChild(a);
-      out.appendChild(document.createTextNode('.'));
+      out.appendChild(document.createTextNode(parts[1] || ''));
     });
   }
 

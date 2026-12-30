@@ -9,13 +9,13 @@ import {
   SIGN_CONTENT, ELEMENT_INTRO, MODALITY_INTRO, PLANET_MAJOR, RELATION_TEXT, ASPECTS,
   cardById, signById, cardsForSign, decanRanges, compatibility, fmtDay,
 } from './lib.mjs';
+import { LANGS, SITE_URL, langLinks, norm, buildTranslations } from './i18n.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const SITE = 'Tarot & Hoàng Đạo';
 
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const json = (x) => JSON.stringify(x).replace(/</g, '\\u003c');
-const norm = (s) => String(s).normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/g, 'd').replace(/Đ/g, 'D').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
 
 const ELEMENT_CLASS = { fire: 'el-fire', water: 'el-water', air: 'el-air', earth: 'el-earth' };
 
@@ -35,7 +35,8 @@ function rel(depth) {
 const cardHref = (c, depth) => `${rel(depth)}tarot/${c.id}.html`;
 const signHref = (s, depth) => `${rel(depth)}cung-hoang-dao/${s.id}.html`;
 
-function layout({ title, description, depth, body, active, head = '', foot = '' }) {
+function layout({ title, description, depth, body, active, head = '', foot = '', path = '' }) {
+  const links = path ? langLinks(path, 'vi') : { head: '', select: '' };
   const r = rel(depth);
   const nav = [
     ['home', 'index.html', 'Trang chủ'],
@@ -53,7 +54,7 @@ function layout({ title, description, depth, body, active, head = '', foot = '' 
 <title>${esc(fullTitle)}</title>
 <meta name="description" content="${esc(description)}">
 <link rel="stylesheet" href="${r}assets/style.css">
-<link rel="icon" href="${r}assets/favicon.svg" type="image/svg+xml">${head}
+<link rel="icon" href="${r}assets/favicon.svg" type="image/svg+xml">${head}${links.head}
 </head>
 <body>
 <a class="skip" href="#main">Bỏ qua, vào nội dung</a>
@@ -61,7 +62,7 @@ function layout({ title, description, depth, body, active, head = '', foot = '' 
   <div class="wrap header-inner">
     <a class="brand" href="${r}index.html">${icon('major', 'brand-icon')}<span>${esc(SITE)}</span></a>
     <nav aria-label="Điều hướng chính"><ul>
-${nav.map(([k, href, label]) => `      <li><a href="${r}${href}"${k === active ? ' aria-current="page"' : ''}>${label}</a></li>`).join('\n')}
+${nav.map(([k, href, label]) => `      <li><a href="${r}${href}"${k === active ? ' aria-current="page"' : ''}>${label}</a></li>`).join('\n')}${links.select ? `\n      <li>${links.select}</li>` : ''}
     </ul></nav>
   </div>
 </header>
@@ -195,7 +196,7 @@ function cardPage(c) {
   return layout({
     title: `${c.name.vi} (${c.name.en})`,
     description: `Ý nghĩa lá ${c.name.vi} (${c.name.en}) trong Tarot: xuôi, ngược, tình yêu, công việc và lời khuyên.`,
-    depth, body, active: 'tarot',
+    depth, body, active: 'tarot', path: `tarot/${c.id}.html`,
   });
 }
 
@@ -231,7 +232,7 @@ ${cards.map((c) => cardTile(c, depth)).join('\n')}
 </section>`;
   })
   .join('\n')}`;
-  return layout({ title: '78 lá bài Tarot', description: 'Danh sách đầy đủ 78 lá bài Tarot với ý nghĩa xuôi, ngược, tình yêu, công việc, bằng tiếng Việt.', depth, body, active: 'tarot' });
+  return layout({ title: '78 lá bài Tarot', description: 'Danh sách đầy đủ 78 lá bài Tarot với ý nghĩa xuôi, ngược, tình yêu, công việc, bằng tiếng Việt.', depth, body, active: 'tarot', path: 'tarot/index.html' });
 }
 
 // ---------- Hướng dẫn ----------
@@ -365,7 +366,7 @@ function signPage(s) {
   return layout({
     title: `Cung ${s.vi} (${s.en})`,
     description: `Cung ${s.vi} (${fmtDay(s.start)} – ${fmtDay(s.end)}): tính cách, tình yêu, công việc, độ hợp và lá bài Tarot tương ứng.`,
-    depth, body, active: 'zodiac',
+    depth, body, active: 'zodiac', path: `cung-hoang-dao/${s.id}.html`,
   });
 }
 
@@ -393,7 +394,7 @@ ${SIGNS.map((s) => {
   return `<tr><td><a href="${s.id}.html">${s.symbol}&#xFE0E; ${esc(s.vi)}</a></td><td>${fmtDay(s.start)} – ${fmtDay(s.end)}</td><td>${ELEMENT_NAMES[s.element].vi}</td><td>${esc(MODALITY_NAMES[s.modality].vi.split(' (')[0])}</td><td>${esc(ruler)}</td><td><a href="${cardHref(major, depth)}">${esc(major.name.vi)}</a></td></tr>`;
 }).join('\n')}
 </tbody></table></div></section>`;
-  return layout({ title: '12 cung Hoàng đạo', description: '12 cung Hoàng đạo: ngày sinh, nguyên tố, tính chất, hành tinh cai quản, tính cách và lá bài Tarot tương ứng.', depth, body, active: 'zodiac' });
+  return layout({ title: '12 cung Hoàng đạo', description: '12 cung Hoàng đạo: ngày sinh, nguyên tố, tính chất, hành tinh cai quản, tính cách và lá bài Tarot tương ứng.', depth, body, active: 'zodiac', path: 'cung-hoang-dao/index.html' });
 }
 
 function signFinder(depth) {
@@ -443,7 +444,6 @@ ${SIGNS.map((a, i) => `<tr><th scope="row"><a href="${a.id}.html">${a.symbol}&#x
 }
 
 // ---------- Trang chủ ----------
-const LANGS = ['vi', 'en', 'ko', 'ja', 'zh', 'ar', 'fr'];
 function homePage() {
   const depth = 0;
   const app = readFileSync(join(ROOT, 'templates/trai-bai.tmpl'), 'utf8');
@@ -460,7 +460,7 @@ ${SIGNS.map((s) => signTile(s, depth)).join('\n')}
   <div class="panel"><h2>Hai cung có hợp nhau?</h2><p>Xem <a href="cung-hoang-dao/tuong-hop.html">bảng độ hợp</a> giữa 12 cung theo góc chiếu và nguyên tố.</p></div>
 </section>
 </div>`;
-  const head = '\n<link rel="stylesheet" href="assets/reading.css">' + LANGS.map((l) => `\n<link rel="alternate" hreflang="${l}" href="https://giang3e-web.github.io/zodiac/?lang=${l}">`).join('');
+  const head = '\n<link rel="stylesheet" href="assets/reading.css">' + LANGS.map((l) => `\n<link rel="alternate" hreflang="${l}" href="${SITE_URL}?lang=${l}">`).join('');
   const foot = '\n<script>window.TAROT = {};</script>' + LANGS.map((l) => `\n<script src="assets/lang/${l}.js"></script>`).join('') + '\n<script src="assets/lang/chi-tiet.js"></script>\n<script src="assets/reading.js"></script>';
   return layout({ title: 'Giải bài Tarot', description: 'Rút bài và giải bài Tarot chi tiết bằng 7 ngôn ngữ, tra cứu 78 lá và 12 cung Hoàng đạo.', depth, body, active: 'home', head, foot });
 }
@@ -493,4 +493,6 @@ for (const c of DECK) write(`tarot/${c.id}.html`, cardPage(c));
 write('cung-hoang-dao/index.html', zodiacIndex());
 write('cung-hoang-dao/tuong-hop.html', compatPage());
 for (const s of SIGNS) write(`cung-hoang-dao/${s.id}.html`, signPage(s));
-console.log(`Đã tạo ${3 + DECK.length + 2 + SIGNS.length} trang.`);
+for (const l of LANGS) if (l !== 'vi') rmSync(join(ROOT, l), { recursive: true, force: true });
+const translated = await buildTranslations(write, { icon, ELEMENT_CLASS });
+console.log(`Đã tạo ${3 + DECK.length + 2 + SIGNS.length} trang tiếng Việt và ${translated} trang dịch.`);

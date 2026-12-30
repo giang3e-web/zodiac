@@ -5,7 +5,7 @@ rh:'Card by card',sum:'The whole spread',save:'Save to journal',copy:'Copy readi
 libt:'All 78 cards',phs:'Search a card or keyword, e.g. hope',every:'All',maj:'Major Arcana',none:'No matching card. Try another word.',
 logt:'Reading journal',where:'Saved in this browser. Clearing browser data will erase the journal.',cloud:'Private to your Claude account, available on your other devices.',phn:'Note how you feel, or what happened afterwards',noq:'No question written',open:'View reading again',del:'Delete',del2:'Press again to delete for good',empty:'No readings yet. After drawing, press “Save to journal” to keep one here.',
 saved:'Saved.',esave:'Could not save. Try again later.',dup:'This reading is already in your journal.',copied:'Copied.',ecopy:'Your browser does not allow copying.',
-r:'{c} (reversed)',r1:'Reversed',up:'Upright',dn:'Reversed',love:'Love',work:'Work and money',close:'Close',more:'Full page for this card (Vietnamese)',pick:'Choose the card you drew',
+r:'{c} (reversed)',r1:'Reversed',up:'Upright',dn:'Reversed',love:'Love',work:'Work and money',close:'Close',more:'Full page for this card',pick:'Choose the card you drew',
 suits:'Cups|Pentacles|Swords|Wands',sd:'feelings and relationships|money, work and material life|thoughts, words and decisions|will, passion and action',ranks:'Ace|Two|Three|Four|Five|Six|Seven|Eight|Nine|Ten|Page|Knight|Queen|King',minor:'{r} of {s}',
 yn:'If you asked a yes or no question',ynoff:'Reversed cards are off, so a yes/no reading is not possible. Turn them on to ask this kind of question.',yes:'Upright leans towards yes. What supports you: {k}.',no:'Reversed leans towards no, or not yet. What to look at again: {k}.',scope:'The scale of this card',sM:'This is a Major Arcana card. It speaks of a deep force or a major lesson behind your question.',sS:'This card belongs to {s}, so the answer centres on {d}.',
 flowt:'The storyline',flow:'{a} opens at “{pa}” ({ka}), and {b} closes at “{pb}” ({kb}).',mood:'The cards are mostly favourable. Make use of the momentum.|Ease and difficulty are mixed, so much depends on how you respond.|Many cards point to sore spots. Treat them as a list of things to untangle, one at a time.',
@@ -128,7 +128,7 @@ Object.assign(TAROT.en,{
 "site": "Home|78 Tarot cards|Reading guide|12 zodiac signs|Compatibility",
 "signs": "Aries|Taurus|Gemini|Cancer|Leo|Virgo|Libra|Scorpio|Sagittarius|Capricorn|Aquarius|Pisces",
 "zt": "The 12 zodiac signs",
-"zn": "Pick a sign to read about character, love, work and its Tarot cards (pages in Vietnamese).",
+"zn": "Pick a sign to read about character, love, work and its Tarot cards.",
 "kwl": "love|relationship|boyfriend|girlfriend|marriage|husband|wife|dating|crush|breakup",
 "kww": "work|job|career|money|salary|business|finance|invest|boss|interview|promotion|project"
 });

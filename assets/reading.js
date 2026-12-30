@@ -5,6 +5,7 @@ const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=
 const TONE='+- +- 0- +- +- 00 +- +- +- 0- +- 0- 0- 0- +- -+ -- +- -0 +0 +- +0 +- +- +- 0- -+ +- 0- 0- +- +- +- +- +- +- +- 0- +- 0- -+ +- 0- +- +- +- +- +- +- +- +- 0- -+ 0- -+ 0- -0 -+ -- -+ 0- 0- 0- 0- +- +- +- +0 -+ +- 0- +- 0- -0 +- +- +- +-'.split(' ');
 const LANGS={vi:'Tiếng Việt',en:'English',ko:'한국어',ja:'日本語',zh:'中文',ar:'العربية',fr:'Français'};
 const F=(s,o={})=>s.replace(/\{(\w+)\}/g,(_,k)=>o[k]??''),P=s=>s.split('|');
+const PRE=()=>L=='vi'?'':L+'/';
 const isL=l=>Object.hasOwn(LANGS,l);
 // Tên tiếng Anh dùng làm đường dẫn tới trang của từng lá
 const EN=TAROT.en,enName=i=>i<22?P(EN.majors)[i]:F(EN.minor,{r:P(EN.ranks)[(i-22)%14],s:P(EN.suits)[Math.floor((i-22)/14)]});
@@ -80,7 +81,9 @@ function labels(){
   $('sp').innerHTML=SP.map((s,i)=>`<option value="${i}">${s.n}</option>`).join('');$('tp').innerHTML=P(T.tp).map((s,i)=>`<option value="${i}">${s}</option>`).join('');
   const f=$('lf').value;$('lf').innerHTML=`<option value="">${T.every}</option><option value="m">${T.maj}</option>`+P(T.suits).map((s,i)=>`<option value="${i}">${s}</option>`).join('');$('lf').value=f;
   // phần khung của website
-  P(T.site).forEach((s,i)=>{const a=document.querySelectorAll('.site-header nav a')[i];if(a)a.textContent=s});
+  // hướng dẫn và độ hợp chỉ có tiếng Việt nên ẩn ở ngôn ngữ khác
+  P(T.site).forEach((s,i)=>{const a=document.querySelectorAll('.site-header nav a')[i];if(!a)return;a.textContent=s;a.parentNode.hidden=L!='vi'&&(i==2||i==4);if(i==1||i==3){a.dataset.h??=a.getAttribute('href');a.href=PRE()+a.dataset.h}});
+  document.querySelectorAll('#zodiac .sign-tile').forEach(a=>{a.dataset.h??=a.getAttribute('href');a.href=PRE()+a.dataset.h});
   P(T.signs).forEach((s,i)=>{const a=document.querySelectorAll('#zodiac .sign-name')[i];if(a)a.textContent=s});
   document.querySelectorAll('[data-vi]').forEach(e=>{e.hidden=L!='vi'});
   const ft=document.querySelectorAll('.site-footer p');ft.forEach((p,i)=>{p.dataset.o??=p.textContent;p.textContent=L=='vi'?p.dataset.o:i?'':T.note});
@@ -168,7 +171,7 @@ function filt(){const q=nz($('ls').value.trim()),f=$('lf').value;let n=0;[...$('
 $('ls').oninput=$('lf').onchange=filt;
 $('lib').onclick=e=>{const b=e.target.closest('button');if(!b)return;const c=C[b.dataset.c],D=TAROT.detail?.[L]?.[c.id];
   $('dlg').innerHTML=`<div class="dg">${svg(c)}<div><h2>${c.n}</h2><p class="pos">${L=='en'?'':c.en+' · '}${c.suit<0?T.maj:P(T.suits)[c.suit]+': '+P(T.sd)[c.suit]}</p>${D?.image?`<p>${D.image}</p>`:''}${[0,1].map(r=>`<h3>${r?T.dn:T.up}</h3><p class="kw">${c.k[r]}</p><p>${c.m[r]}</p><p><b>${T.love}:</b> ${c.a[1][r]}</p><p><b>${T.work}:</b> ${c.a[2][r]}</p><p><b>${T.do}:</b> ${F(r?T.dr:T.du,{a:c.k[0],b:c.k[1]})}</p>`).join('')}<div class="row"><a id="more">${T.more}</a><button type="button" id="cl">${T.close}</button></div></div></div>`;
-  $('dlg').showModal();$('dlg').scrollTop=0;$('cl').onclick=()=>$('dlg').close();$('more').href=BASE+'tarot/'+c.id+'.html'};
+  $('dlg').showModal();$('dlg').scrollTop=0;$('cl').onclick=()=>$('dlg').close();$('more').href=BASE+PRE()+'tarot/'+c.id+'.html'};
 $('dlg').onclick=e=>{if(e.target==$('dlg'))$('dlg').close()};
 
 /* ---------- nhật ký ---------- */

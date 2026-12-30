@@ -5,7 +5,7 @@ rh:"Carte par carte",sum:"Le tirage dans son ensemble",save:"Enregistrer dans le
 libt:"Les 78 cartes",phs:"Chercher une carte ou un mot-clé, ex. : espoir",every:"Toutes",maj:"Arcanes majeurs",none:"Aucune carte trouvée. Essayez un autre mot.",
 logt:"Journal des tirages",where:"Enregistré dans ce navigateur. Effacer ses données supprimera le journal.",cloud:"Privé, lié à votre compte Claude et accessible sur vos autres appareils.",phn:"Notez votre ressenti ou ce qui s'est passé ensuite",noq:"Aucune question notée",open:"Revoir l'interprétation",del:"Supprimer",del2:"Appuyez encore pour supprimer définitivement",empty:"Aucun tirage pour l'instant. Après un tirage, appuyez sur « Enregistrer dans le journal ».",
 saved:"Enregistré.",esave:"Échec de l'enregistrement. Réessayez plus tard.",dup:"Ce tirage est déjà dans votre journal.",copied:"Copié.",ecopy:"Votre navigateur n'autorise pas la copie.",
-r:"{c} (renversé)",r1:"Carte renversée",up:"À l'endroit",dn:"Renversée",love:"Amour",work:"Travail et argent",close:"Fermer",more:"Page complète de cette carte (en vietnamien)",pick:"Choisissez la carte tirée",
+r:"{c} (renversé)",r1:"Carte renversée",up:"À l'endroit",dn:"Renversée",love:"Amour",work:"Travail et argent",close:"Fermer",more:"Page complète de cette carte",pick:"Choisissez la carte tirée",
 suits:"Coupes|Deniers|Épées|Bâtons",sg:"de Coupes|de Deniers|d'Épées|de Bâtons",sd:"les émotions et les relations|l'argent, le travail et la vie matérielle|les pensées, les paroles et les décisions|la volonté, la passion et l'action",ranks:"As|Deux|Trois|Quatre|Cinq|Six|Sept|Huit|Neuf|Dix|Valet|Cavalier|Reine|Roi",minor:"{r} {s}",
 yn:"Si votre question appelle un oui ou un non",ynoff:"Les cartes renversées sont désactivées ; la lecture oui/non n'est donc pas possible. Activez-les pour ce type de question.",yes:"À l'endroit, la carte penche vers le oui. Ce qui vous soutient : {k}.",no:"Renversée, la carte penche vers le non, ou le pas encore. À revoir : {k}.",scope:"La portée de la carte",sM:"C'est un arcane majeur : il parle d'une force profonde ou d'une grande leçon derrière votre question.",sS:"Couleur : {s}. La réponse concerne surtout {d}.",
 flowt:"Le fil de l'histoire",flow:"{a} ouvre le tirage en « {pa} » ({ka}), et {b} le referme en « {pb} » ({kb}).",mood:"Les cartes sont plutôt favorables. Profitez de cet élan.|Facilités et obstacles se mêlent ; beaucoup dépend de votre façon d'agir.|Plusieurs cartes montrent des points sensibles. Voyez-les comme une liste de nœuds à défaire, un par un.",
@@ -128,7 +128,7 @@ Object.assign(TAROT.fr,{
 "site": "Accueil|78 cartes|Guide de lecture|12 signes du zodiaque|Compatibilité",
 "signs": "Bélier|Taureau|Gémeaux|Cancer|Lion|Vierge|Balance|Scorpion|Sagittaire|Capricorne|Verseau|Poissons",
 "zt": "Les 12 signes du zodiaque",
-"zn": "Choisissez un signe pour lire son caractère, l'amour, le travail et ses cartes (pages en vietnamien).",
+"zn": "Choisissez un signe pour lire son caractère, l'amour, le travail et ses cartes.",
 "kwl": "amour|couple|relation|mariage|mari|femme|copain|copine|rupture",
 "kww": "travail|emploi|carrière|argent|salaire|affaires|finance|investir|patron|entretien|projet"
 });
