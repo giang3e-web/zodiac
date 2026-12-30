@@ -81,12 +81,25 @@ function labels(){
   $('sp').innerHTML=SP.map((s,i)=>`<option value="${i}">${s.n}</option>`).join('');$('tp').innerHTML=P(T.tp).map((s,i)=>`<option value="${i}">${s}</option>`).join('');
   const f=$('lf').value;$('lf').innerHTML=`<option value="">${T.every}</option><option value="m">${T.maj}</option>`+P(T.suits).map((s,i)=>`<option value="${i}">${s}</option>`).join('');$('lf').value=f;
   // phần khung của website
-  // hướng dẫn và độ hợp chỉ có tiếng Việt nên ẩn ở ngôn ngữ khác
-  P(T.site).forEach((s,i)=>{const a=document.querySelectorAll('.site-header nav a')[i];if(!a)return;a.textContent=s;a.parentNode.hidden=L!='vi'&&(i==2||i==4);if(i==1||i==3){a.dataset.h??=a.getAttribute('href');a.href=PRE()+a.dataset.h}});
+  P(T.site).forEach((s,i)=>{const a=document.querySelectorAll('.site-header nav a')[i];if(!a)return;a.textContent=s;if(i){a.dataset.h??=a.getAttribute('href');a.href=PRE()+a.dataset.h}});
+  frame();
   document.querySelectorAll('#zodiac .sign-tile').forEach(a=>{a.dataset.h??=a.getAttribute('href');a.href=PRE()+a.dataset.h});
   P(T.signs).forEach((s,i)=>{const a=document.querySelectorAll('#zodiac .sign-name')[i];if(a)a.textContent=s});
-  document.querySelectorAll('[data-vi]').forEach(e=>{e.hidden=L!='vi'});
   const ft=document.querySelectorAll('.site-footer p');ft.forEach((p,i)=>{p.dataset.o??=p.textContent;p.textContent=L=='vi'?p.dataset.o:i?'':T.note});
+}
+// Ô tìm cung và hai khung giới thiệu dưới trang chủ; bản gốc tiếng Việt nằm sẵn trong HTML
+let VI=null;
+function frame(){
+  const f=document.querySelector('#zodiac [data-finder]'),intro=$('intro');if(!f||!intro)return;
+  const lab=[...f.querySelectorAll('label')].map(l=>l.firstChild),mo=[...f.elements.month.options],js=f.querySelector('[data-signs]'),pn=[...intro.children],brand=document.querySelector('.brand span'),skip=document.querySelector('.skip'),dt=[...document.querySelectorAll('#zodiac .sign-dates')];
+  VI??={t:f.querySelector('h2').textContent,l:lab.map(x=>x.data),m:mo.map(o=>o.textContent),b:f.querySelector('button').textContent,s:js.textContent,p:pn.map(x=>[x.querySelector('h2').textContent,x.querySelector('p').innerHTML]),n:brand.textContent,k:skip.textContent,d:dt.map(x=>x.textContent)};
+  const H=TAROT.home?.[L],sg=P(T.signs),raw=JSON.parse(VI.s),day=new Intl.DateTimeFormat(T.loc,{day:'numeric',month:'long',timeZone:'UTC'}),on=([m,d])=>day.format(new Date(Date.UTC(2001,m-1,d)));
+  f.querySelector('h2').textContent=H?H.fT:VI.t;lab[0].data=H?H.fD+' ':VI.l[0];lab[1].data=H?H.fM+' ':VI.l[1];f.querySelector('button').textContent=H?H.fB:VI.b;brand.textContent=H?H.brand:VI.n;skip.textContent=H?H.skip:VI.k;
+  mo.forEach((o,i)=>{o.textContent=H?new Intl.DateTimeFormat(T.loc,{month:'long',timeZone:'UTC'}).format(new Date(Date.UTC(2001,i,1))):VI.m[i]});
+  dt.forEach((e,i)=>{e.textContent=H?on(raw[i].start)+' – '+on(raw[i].end):VI.d[i]});
+  if(H){f.dataset.result=H.fR;f.dataset.invalid=H.fE}else{delete f.dataset.result;delete f.dataset.invalid}
+  js.textContent=H?JSON.stringify(raw.map((s,i)=>({...s,vi:sg[i],href:PRE()+s.href}))):VI.s;f.querySelector('[data-finder-result]').textContent='';
+  pn.forEach((x,i)=>{x.querySelector('h2').textContent=H?H['p'+(i+1)+'T']:VI.p[i][0];x.querySelector('p').innerHTML=H?esc(H['p'+(i+1)]).replace('[[',`<a href="${PRE()}${['tarot/huong-dan.html','cung-hoang-dao/tuong-hop.html'][i]}">`).replace(']]','</a>'):VI.p[i][1]});
 }
 function stage(){
   const s=sp();$('stage').className=s.x?'x':'';$('about').textContent=s.d;
@@ -106,7 +119,7 @@ function detail(x){ // trả về các cặp [nhãn, nội dung]
   const {c,r,i,h}=x,o=[],a=key([c.i,0]),b=key([c.i,1]),ro=sp().ro[i],pv=S.hand[i-1];
   if(ro!=null)o.push([T.here,F(P(T.roles)[ro],{k:key(h)})]);
   const full=TAROT.detail?.[L]?.[c.id];
-  if(full){const t=full[r?'reversed':'upright'];o.push([T.path,t+(full.journey?' '+full.journey:'')])}
+  if(full){const t=[full[r?'reversed':'upright'],full.journey].filter(Boolean).join(' ');if(t)o.push([T.path,t])}
   if(!sp().iv)for(const t of S.tp==2?[2,1]:[1,2])o.push([t==1?T.love:T.work,c.a[t][r]+(full?.[t==1?'love':'work']&&!r?' '+full[t==1?'love':'work']:'')]);
   o.push([T.rootT?T.root:'',c.suit<0?T.sM:F(T.rootT,{s:P(T.suits)[c.suit],d:P(T.sd)[c.suit],r:P(T.ranks)[c.rank-1].replace(/ من$/,''),m:P(T.RK)[c.rank-1]})]);
   o.push([T.do,F(r?T.dr:T.du,{a,b})+(full?.advice?' '+full.advice:'')]);

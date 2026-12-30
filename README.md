@@ -6,7 +6,7 @@ Website nội dung bằng tiếng Việt về **78 lá bài Tarot** và **12 cun
 
 ## Nội dung
 
-- **7 ngôn ngữ**: trải bài, 78 trang lá bài và 12 trang cung có đủ Việt, Anh, Hàn, Nhật, Trung (giản thể), Ả Rập, Pháp. Hướng dẫn đọc bài và độ hợp chỉ có tiếng Việt.
+- **7 ngôn ngữ**: toàn bộ website có đủ Việt, Anh, Hàn, Nhật, Trung (giản thể), Ả Rập, Pháp.
 - **78 lá Tarot** (bộ Rider‑Waite‑Smith), mỗi lá một trang: tên Việt và Anh, nhóm, nguyên tố, tương ứng chiêm tinh (cung, hành tinh, decan), từ khóa, ý nghĩa xuôi, ý nghĩa ngược, tình yêu, công việc và tiền bạc, lời khuyên.
   - 22 lá Ẩn Chính có thêm mô tả hình ảnh trên lá bài và vị trí của lá trong hành trình của Chàng Khờ.
   - 56 lá Ẩn Phụ có thêm phần giới thiệu chất (Gậy, Cốc, Kiếm, Tiền) và ý nghĩa của hạng (Át đến 10, Tiểu Đồng, Hiệp Sĩ, Hoàng Hậu, Vua).
@@ -58,7 +58,7 @@ index.html                 Trang chủ
 trai-bai/index.html        Chuyển hướng về trang chủ (giữ liên kết cũ)
 templates/trai-bai.tmpl    Khung HTML của ứng dụng trải bài
 assets/reading.js, reading.css  Mã và giao diện ứng dụng trải bài
-en/, ko/, ja/, zh/, ar/, fr/  Bản dịch trang 78 lá và 12 cung (do build.mjs tạo ra)
+en/, ko/, ja/, zh/, ar/, fr/  Bản dịch các trang (do build.mjs tạo ra)
 data/i18n/                 Nội dung dịch của các trang đó
 assets/lang/               Chữ của 7 ngôn ngữ (chi-tiet.js do build.mjs tạo ra)
 assets/fonts/              Yeseva One, Be Vietnam Pro (giấy phép OFL)

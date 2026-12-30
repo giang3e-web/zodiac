@@ -9,7 +9,7 @@ import {
   SIGN_CONTENT, ELEMENT_INTRO, MODALITY_INTRO, PLANET_MAJOR, RELATION_TEXT, ASPECTS,
   cardById, signById, cardsForSign, decanRanges, compatibility, fmtDay,
 } from './lib.mjs';
-import { LANGS, SITE_URL, langLinks, norm, buildTranslations } from './i18n.mjs';
+import { LANGS, SITE_URL, langLinks, norm, buildTranslations, appExtras } from './i18n.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const SITE = 'Tarot & Hoàng Đạo';
@@ -287,7 +287,7 @@ ${Object.entries(RANK_MEANING).map(([n, t]) => `<div><dt>${n <= 10 ? (n === '1' 
 
 <section class="panel"><h2>Tarot và chiêm tinh</h2>
 <p>Theo hệ thống của Golden Dawn, mỗi lá Ẩn Chính gắn với một cung Hoàng đạo, một hành tinh hoặc một nguyên tố; các lá số 2 đến 10 của Ẩn Phụ gắn với từng decan (khoảng 10 ngày) của các cung. Vì vậy mỗi <a href="${rel(depth)}cung-hoang-dao/index.html">cung Hoàng đạo</a> đều có những lá bài tương ứng, và mỗi trang lá bài đều ghi tương ứng chiêm tinh của nó.</p></section>`;
-  return layout({ title: 'Hướng dẫn đọc bài Tarot', description: 'Cấu trúc bộ bài Tarot, bốn chất, ý nghĩa các con số, lá ngược, các cách trải bài và cách đọc một lượt bài.', depth, body, active: 'guide' });
+  return layout({ title: 'Hướng dẫn đọc bài Tarot', description: 'Cấu trúc bộ bài Tarot, bốn chất, ý nghĩa các con số, lá ngược, các cách trải bài và cách đọc một lượt bài.', depth, body, active: 'guide', path: 'tarot/huong-dan.html' });
 }
 
 // ---------- Trang cung ----------
@@ -440,7 +440,7 @@ ${SIGNS.map((a, i) => `<tr><th scope="row"><a href="${a.id}.html">${a.symbol}&#x
 <section class="panel"><h2>Cách tính</h2>
 <p>Điểm dựa trên góc chiếu giữa hai cung trên vòng Hoàng đạo, cộng 5 điểm nếu hai cung có chung hành tinh cai quản và 5 điểm nếu cùng tính chất (Khởi xướng, Kiên định hoặc Linh hoạt).</p>
 <dl class="numbers">${ASPECTS.map((a) => `<div><dt>${esc(a.name)}: ${a.score}</dt><dd>${esc(a.text)}</dd></div>`).join('')}</dl></section>`;
-  return layout({ title: 'Độ hợp giữa các cung', description: 'Xem độ hợp giữa 12 cung Hoàng đạo theo góc chiếu và nguyên tố, kèm bảng điểm 12 × 12.', depth, body, active: 'compat' });
+  return layout({ title: 'Độ hợp giữa các cung', description: 'Xem độ hợp giữa 12 cung Hoàng đạo theo góc chiếu và nguyên tố, kèm bảng điểm 12 × 12.', depth, body, active: 'compat', path: 'cung-hoang-dao/tuong-hop.html' });
 }
 
 // ---------- Trang chủ ----------
@@ -451,11 +451,11 @@ function homePage() {
 ${app}</div>
 <div id="zodiac">
 <section><h2 data-t="zt">12 cung Hoàng đạo</h2><p data-t="zn">Chọn một cung để đọc tính cách, tình yêu, công việc và các lá Tarot tương ứng.</p>
-<div data-vi>${signFinder(depth)}</div>
+${signFinder(depth)}
 <div class="sign-grid">
 ${SIGNS.map((s) => signTile(s, depth)).join('\n')}
 </div></section>
-<section class="grid-2" data-vi>
+<section class="grid-2" id="intro">
   <div class="panel"><h2>Mới làm quen với Tarot?</h2><p>Tìm hiểu cấu trúc bộ bài, bốn chất, ý nghĩa các con số và cách đọc một lượt bài trong <a href="tarot/huong-dan.html">hướng dẫn đọc bài</a>.</p></div>
   <div class="panel"><h2>Hai cung có hợp nhau?</h2><p>Xem <a href="cung-hoang-dao/tuong-hop.html">bảng độ hợp</a> giữa 12 cung theo góc chiếu và nguyên tố.</p></div>
 </section>
@@ -465,15 +465,16 @@ ${SIGNS.map((s) => signTile(s, depth)).join('\n')}
   return layout({ title: 'Giải bài Tarot', description: 'Rút bài và giải bài Tarot chi tiết bằng 7 ngôn ngữ, tra cứu 78 lá và 12 cung Hoàng đạo.', depth, body, active: 'home', head, foot });
 }
 
-/** Luận giải mở rộng cho ứng dụng trải bài, lấy từ data/ (bản đầy đủ chỉ có tiếng Việt). */
-function detailData() {
-  const detail = { vi: {}, en: {} };
+/** Luận giải mở rộng cho ứng dụng trải bài, lấy từ data/ (bản đầy đủ nhất là tiếng Việt). */
+async function detailData() {
+  const { home, detail: other } = await appExtras();
+  const detail = { vi: {}, ...other };
   for (const c of DECK) {
     const { image, journey, love, work, advice } = c.extra;
     detail.vi[c.id] = { upright: c.upright.vi, reversed: c.reversed.vi, love, work, advice, image, journey };
-    detail.en[c.id] = { upright: c.upright.en, reversed: c.reversed.en };
+    Object.assign(detail.en[c.id], { upright: c.upright.en, reversed: c.reversed.en });
   }
-  return `// Tạo bởi scripts/build.mjs, đừng sửa trực tiếp.\nTAROT.detail = ${JSON.stringify(detail)};\n`;
+  return `// Tạo bởi scripts/build.mjs, đừng sửa trực tiếp.\nTAROT.detail = ${JSON.stringify(detail)};\nTAROT.home = ${JSON.stringify(home)};\n`;
 }
 
 // ---------- Ghi ra đĩa ----------
@@ -486,7 +487,7 @@ function write(path, html) {
 rmSync(join(ROOT, 'tarot'), { recursive: true, force: true });
 rmSync(join(ROOT, 'cung-hoang-dao'), { recursive: true, force: true });
 write('index.html', homePage());
-write('assets/lang/chi-tiet.js', detailData());
+write('assets/lang/chi-tiet.js', await detailData());
 write('tarot/index.html', tarotIndex());
 write('tarot/huong-dan.html', guidePage());
 for (const c of DECK) write(`tarot/${c.id}.html`, cardPage(c));

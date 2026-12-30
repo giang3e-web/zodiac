@@ -88,7 +88,7 @@ for (const file of files) {
     try { JSON.parse(m[1]); } catch { fail(`${name}: JSON nhúng lỗi`); }
   }
 }
-const expected = 1 + 1 + 2 + 78 + 2 + 12 + 6 * (78 + 12 + 2); // 6 ngôn ngữ dịch; trang chủ, trang trải bài, 2 trang Tarot chung, 78 lá, 2 trang cung chung, 12 cung
+const expected = 1 + 1 + 2 + 78 + 2 + 12 + 6 * (78 + 12 + 4); // 6 ngôn ngữ dịch; trang chủ, trang trải bài, 2 trang Tarot chung, 78 lá, 2 trang cung chung, 12 cung
 if (files.length !== expected) fail(`Có ${files.length} trang, cần ${expected}.`);
 
 // 3. Mã JavaScript của trang: chạy với một DOM giả tối thiểu và thử tìm cung cho cả 366 ngày.

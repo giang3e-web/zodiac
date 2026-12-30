@@ -82,10 +82,10 @@
   // ---- Tìm cung theo ngày sinh ----
   var finder = document.querySelector('[data-finder]');
   if (finder) {
-    var signs = readJson('[data-signs]') || [];
     var out = finder.querySelector('[data-finder-result]');
     finder.addEventListener('submit', function (e) {
       e.preventDefault();
+      var signs = readJson('[data-signs]') || [];
       var day = Number(finder.elements.day.value);
       var month = Number(finder.elements.month.value);
       if (day > daysInMonth(month)) {
@@ -128,9 +128,10 @@
       p1.className = 'big-score';
       p1.textContent = cell[0] + '/100';
       var p2 = document.createElement('p');
-      p2.textContent = A.vi + ' (' + A.element + ') và ' + B.vi + ' (' + B.element + '): ' + aspect.name + '. ' + aspect.text;
+      var slots = { a: A.vi, ea: A.element, b: B.vi, eb: B.element, n: aspect.name, t: aspect.text };
+      p2.textContent = (data.pair || '{a} ({ea}) và {b} ({eb}): {n}. {t}').replace(/\{(\w+)\}/g, function (m, k) { return slots[k]; });
       var p3 = document.createElement('p');
-      p3.textContent = relation.name + ': ' + relation.text + (cell[3] ? ' Hai cung có chung hành tinh cai quản.' : '');
+      p3.textContent = relation.name + ': ' + relation.text + (cell[3] ? ' ' + (data.same || 'Hai cung có chung hành tinh cai quản.') : '');
       res.appendChild(p1);
       res.appendChild(p2);
       res.appendChild(p3);

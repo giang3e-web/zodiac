@@ -32,6 +32,18 @@ export function langLinks(path, lang) {
   };
 }
 
+/** Chữ cho trang chủ và phần luận giải mở rộng ở các ngôn ngữ khác, nạp cùng ứng dụng trải bài. */
+export async function appExtras() {
+  const home = {}, detail = {};
+  for (const l of LANGS.filter((x) => x !== 'vi')) {
+    const D = (await import(`../data/i18n/${l}.js`)).default, G = (await import(`../data/i18n/pages/${l}.js`)).default;
+    home[l] = { brand: D.brand, skip: D.skip, fT: D.fT, fD: D.fD, fM: D.fM, fB: D.fB, fR: D.fR, fE: D.fE, p1T: G.p1T, p1: G.p1, p2T: G.p2T, p2: G.p2 };
+    const majors = D.majors.split('\n').map(P), adv = D.advices.split('\n').map(P);
+    detail[l] = Object.fromEntries(DECK.map((c) => [c.id, c.arcana === 'major' ? { image: majors[c.number][0], journey: majors[c.number][1], advice: majors[c.number][2] } : { advice: adv[SUIT.indexOf(c.suit)][c.number - 1] }]));
+  }
+  return { home, detail };
+}
+
 function loadApp() {
   const box = { TAROT: {} };
   for (const l of LANGS) vm.runInNewContext(readFileSync(join(ROOT, `assets/lang/${l}.js`), 'utf8'), box);
@@ -43,12 +55,13 @@ export async function buildTranslations(write, { icon, ELEMENT_CLASS }) {
   let pages = 0;
   for (const lang of LANGS.filter((l) => l !== 'vi')) {
     const D = (await import(`../data/i18n/${lang}.js`)).default;
-    pages += buildLang(lang, app[lang], D, (p, h) => write(`${lang}/${p}`, h), { icon, ELEMENT_CLASS });
+    const G = (await import(`../data/i18n/pages/${lang}.js`)).default;
+    pages += buildLang(lang, app[lang], D, G, (p, h) => write(`${lang}/${p}`, h), { icon, ELEMENT_CLASS });
   }
   return pages;
 }
 
-function buildLang(lang, T, D, write, { icon, ELEMENT_CLASS }) {
+function buildLang(lang, T, D, G, write, { icon, ELEMENT_CLASS }) {
   const els = P(D.els), mods = P(D.mods), planets = P(D.planets), signNames = P(T.signs), suits = P(T.suits), suitForms = P(T.sg || T.suits), ranks = P(T.ranks), nav = P(T.site), th = P(D.th);
   const el = (e) => els[EL.indexOf(e)];
   const planet = (p) => planets[PL.indexOf(p)];
@@ -85,7 +98,7 @@ function buildLang(lang, T, D, write, { icon, ELEMENT_CLASS }) {
   function layout({ title, description, body, active, path }) {
     const home = `../../index.html?lang=${lang}`;
     const links = langLinks(path, lang);
-    const items = [['home', home, nav[0]], ['tarot', '../tarot/index.html', nav[1]], ['zodiac', '../cung-hoang-dao/index.html', nav[3]]];
+    const items = [['home', home, nav[0]], ['tarot', '../tarot/index.html', nav[1]], ['guide', '../tarot/huong-dan.html', nav[2]], ['zodiac', '../cung-hoang-dao/index.html', nav[3]], ['compat', '../cung-hoang-dao/tuong-hop.html', nav[4]]];
     return `<!DOCTYPE html>
 <html lang="${lang}"${T.dir ? ` dir="${T.dir}"` : ''}>
 <head>
@@ -265,7 +278,8 @@ ${DECK.filter((c) => (k === 'major' ? c.arcana === 'major' : c.suit === k)).map(
   <div class="grid-2">
     <div><h3 class="h-small">${esc(D.best)}</h3><ul class="compat-list">${compat.slice(0, 3).map(row).join('')}</ul></div>
     <div><h3 class="h-small">${esc(D.hard)}</h3><ul class="compat-list">${compat.slice(-2).reverse().map(row).join('')}</ul></div>
-  </div></section>
+  </div>
+  <p><a href="tuong-hop.html?a=${s.id}">${esc(G.full)}</a></p></section>
   ${pager([prev.id, sName(prev)], [next.id, sName(next)])}
 </article>`;
     write(`cung-hoang-dao/${s.id}.html`, layout({ title: lang === 'en' ? name : `${name} (${s.en})`, description: `${name} (${range(s.start, s.end)}): ${c.overview}`, body, active: 'zodiac', path: `cung-hoang-dao/${s.id}.html` }));
@@ -306,5 +320,62 @@ ${SIGNS.map((s) => `<a class="sign-tile ${ELEMENT_CLASS[s.element]}" href="${s.i
 ${SIGNS.map((s) => { const m = cardsForSign(s).major; return `<tr><td><a href="${s.id}.html">${s.symbol}&#xFE0E; ${esc(sName(s))}</a></td><td>${range(s.start, s.end)}</td><td>${esc(el(s.element))}</td><td>${esc(mods[MOD.indexOf(s.modality)])}</td><td>${esc(rulers(s, true))}</td><td><a href="${cardHref(m)}">${esc(X(m).name)}</a></td></tr>`; }).join('\n')}
 </tbody></table></div></section>`,
   }));
-  return DECK.length + SIGNS.length + 2;
+
+  // ---- Hướng dẫn đọc bài ----
+  const mark = (s, open = '<strong>', close = '</strong>') => esc(s).replace('[[', open).replace(']]', close);
+  const byId = (id) => { const c = DECK.find((d) => d.id === id); return `<a href="${c.id}.html">${esc(X(c).name)}</a>`; };
+  const order = ['wands', 'cups', 'swords', 'pentacles'], suitEl = { wands: 'fire', cups: 'water', swords: 'air', pentacles: 'earth' };
+  const areas = P(T.sd);
+  write('tarot/huong-dan.html', layout({
+    title: nav[2], description: G.lead, active: 'guide', path: 'tarot/huong-dan.html',
+    body: `${crumbs([[nav[2]]])}
+<h1>${esc(nav[2])}</h1>
+<p class="lead">${esc(G.lead)}</p>
+<section class="panel"><h2>${esc(G.sT)}</h2><ul><li>${fill(mark(G.s1), { fool: byId('the-fool'), world: byId('the-world') })}</li><li>${mark(G.s2)}</li></ul></section>
+<section class="panel"><h2>${esc(G.eT)}</h2><div class="table-wrap"><table>
+<thead><tr>${P(G.eH).map((t) => `<th scope="col">${esc(t)}</th>`).join('')}</tr></thead>
+<tbody>
+${order.map((s) => `<tr><td><a href="index.html#${s}">${esc(suits[SUIT.indexOf(s)])}</a></td><td>${esc(el(suitEl[s]))}</td><td>${esc(areas[SUIT.indexOf(s)])}</td><td>${SIGNS.filter((x) => x.element === suitEl[s]).map(signLink).join(T.sep)}</td></tr>`).join('\n')}
+</tbody></table></div></section>
+<section class="panel"><h2>${esc(G.nT)}</h2><dl class="numbers">
+${P(D.ranks).map((t, i) => `<div><dt>${esc(rankName(i + 1))}</dt><dd>${esc(t)}</dd></div>`).join('\n')}
+</dl></section>
+<section class="panel"><h2>${esc(G.rT)}</h2><p>${esc(G.rP)}</p></section>
+<section class="panel"><h2>${esc(G.spT)}</h2><ul>${P(G.sp).map((t) => `<li>${mark(t)}</li>`).join('')}</ul></section>
+<section class="panel"><h2>${esc(G.stT)}</h2><ol>${P(G.st).map((t) => `<li>${esc(t)}</li>`).join('')}</ol></section>
+<section class="panel"><h2>${esc(G.aT)}</h2><p>${mark(G.aP, '<a href="../cung-hoang-dao/index.html">', '</a>')}</p></section>`,
+  }));
+
+  // ---- Độ hợp ----
+  const matrix = SIGNS.map((a) => SIGNS.map((b) => compatibility(a, b)));
+  const aspText = P(G.asp), relText = P(G.rel);
+  const data = {
+    signs: SIGNS.map((s) => ({ id: s.id, vi: sName(s), symbol: s.symbol, element: el(s.element) })),
+    matrix: matrix.map((r) => r.map((x) => [x.score, x.distance, x.relation, x.sameRuler ? 1 : 0])),
+    aspects: aspects.map((name, i) => ({ name, text: aspText[i] })),
+    relations: Object.fromEntries(REL.map((k, i) => [k, { name: rels[i][0].toUpperCase() + rels[i].slice(1), text: relText[i] }])),
+    pair: G.pair, same: G.same,
+  };
+  const options = SIGNS.map((s) => `<option value="${s.id}">${esc(sName(s))}</option>`).join('');
+  write('cung-hoang-dao/tuong-hop.html', layout({
+    title: G.cT, description: G.cL, active: 'compat', path: 'cung-hoang-dao/tuong-hop.html',
+    body: `${crumbs([[nav[3], 'index.html'], [nav[4]]])}
+<h1>${esc(G.cT)}</h1>
+<p class="lead">${esc(G.cL)}</p>
+<form class="compat-form" data-compat>
+  <label>${esc(G.c1)} <select name="a">${options}</select></label>
+  <label>${esc(G.c2)} <select name="b">${options}</select></label>
+  <div class="compat-result" data-compat-result aria-live="polite"></div>
+  <script type="application/json" data-compat-data>${json(data)}</script>
+</form>
+<section class="panel"><h2>${esc(G.mT)}</h2>
+<div class="table-wrap"><table class="matrix">
+<thead><tr><th scope="col"><span class="sr">${esc(th[4])}</span></th>${SIGNS.map((s) => `<th scope="col" title="${esc(sName(s))}"><a href="${s.id}.html">${s.symbol}&#xFE0E;</a></th>`).join('')}</tr></thead>
+<tbody>
+${SIGNS.map((a, i) => `<tr><th scope="row"><a href="${a.id}.html">${a.symbol}&#xFE0E; ${esc(sName(a))}</a></th>${matrix[i].map((x, j) => `<td class="lvl-${Math.floor(x.score / 20)}" title="${esc(sName(a))} / ${esc(sName(SIGNS[j]))}: ${x.score}/100">${x.score}</td>`).join('')}</tr>`).join('\n')}
+</tbody></table></div></section>
+<section class="panel"><h2>${esc(G.hT)}</h2><p>${esc(G.hP)}</p>
+<dl class="numbers">${ASPECTS.map((a, i) => `<div><dt>${esc(aspects[i])}: ${a.score}</dt><dd>${esc(aspText[i])}</dd></div>`).join('')}</dl></section>`,
+  }));
+  return DECK.length + SIGNS.length + 4;
 }
