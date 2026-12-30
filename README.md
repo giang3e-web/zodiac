@@ -10,6 +10,7 @@ Website nội dung bằng tiếng Việt về **78 lá bài Tarot** và **12 cun
   - 22 lá Ẩn Chính có thêm mô tả hình ảnh trên lá bài và vị trí của lá trong hành trình của Chàng Khờ.
   - 56 lá Ẩn Phụ có thêm phần giới thiệu chất (Gậy, Cốc, Kiếm, Tiền) và ý nghĩa của hạng (Át đến 10, Tiểu Đồng, Hiệp Sĩ, Hoàng Hậu, Vua).
 - **Danh sách 78 lá** có ô tìm kiếm không cần gõ dấu, lọc theo nhóm, và nút rút ngẫu nhiên một lá.
+- **Trải bài**: 11 kiểu trải bài (một, ba, năm, sáu lá và Celtic Cross), rút bài hoặc nhập lá từ bộ bài thật, lời giải theo vị trí kèm tổng kết, nhật ký lưu trong trình duyệt.
 - **Hướng dẫn đọc bài**: cấu trúc bộ bài, bốn chất và bốn nguyên tố, ý nghĩa các con số, lá ngược, các cách trải bài, các bước đọc một lượt bài.
 - **12 cung Hoàng đạo**, mỗi cung một trang: ngày, biểu tượng, nguyên tố, tính chất, hành tinh cai quản (cổ điển và hiện đại), cung đối diện, tổng quan, điểm mạnh, điểm cần lưu ý, tình yêu, công việc và lĩnh vực phù hợp, lời khuyên, ba decan kèm ngày và lá bài, các lá Tarot tương ứng, các cung hợp nhất và khó hợp nhất.
 - **Tìm cung theo ngày sinh** (trang chủ và trang 12 cung).
@@ -53,6 +54,7 @@ node scripts/check.mjs   # kiểm tra liên kết, thẻ HTML, dữ liệu và c
 
 ```
 index.html                 Trang chủ
+trai-bai/index.html        Ứng dụng trải bài (sửa trực tiếp, không do build.mjs tạo ra)
 tarot/index.html           Danh sách 78 lá
 tarot/huong-dan.html       Hướng dẫn đọc bài
 tarot/<lá-bài>.html        78 trang lá bài

@@ -40,6 +40,7 @@ function layout({ title, description, depth, body, active }) {
   const nav = [
     ['home', 'index.html', 'Trang chủ'],
     ['tarot', 'tarot/index.html', '78 lá Tarot'],
+    ['reading', 'trai-bai/index.html', 'Trải bài'],
     ['guide', 'tarot/huong-dan.html', 'Hướng dẫn đọc bài'],
     ['zodiac', 'cung-hoang-dao/index.html', '12 cung Hoàng đạo'],
     ['compat', 'cung-hoang-dao/tuong-hop.html', 'Độ hợp'],
@@ -451,7 +452,8 @@ function homePage() {
   <h1>Tarot &amp; 12 cung Hoàng đạo</h1>
   <p class="lead">Ý nghĩa đầy đủ của 78 lá bài Tarot và 12 cung Hoàng đạo bằng tiếng Việt: xuôi, ngược, tình yêu, công việc, lời khuyên, độ hợp và những lá bài gắn với từng cung.</p>
   <div class="hero-actions">
-    <a class="btn" href="tarot/index.html">Xem 78 lá Tarot</a>
+    <a class="btn" href="trai-bai/index.html">Trải bài và xem lời giải</a>
+    <a class="btn btn-ghost" href="tarot/index.html">Xem 78 lá Tarot</a>
     <a class="btn btn-ghost" href="cung-hoang-dao/index.html">Xem 12 cung Hoàng đạo</a>
     <button type="button" class="btn btn-ghost" data-random>Rút một lá cho hôm nay</button>
   </div>
