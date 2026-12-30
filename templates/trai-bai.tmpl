@@ -1,0 +1,24 @@
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="s0" viewBox="-14 -14 28 28" overflow="visible"><path d="M-9-11H9Q9 2 2 4V9H6V12H-6V9H-2V4Q-9 2-9-11Z" fill="#2a5a94" stroke="#2c1116"/><path d="M-9-11H9L8-7H-8Z" fill="#c8321f"/><path d="M-6-5Q-5 0-2 2" stroke="#fffaf0" fill="none" stroke-width="1.4"/></symbol>
+<symbol id="s1" viewBox="-14 -14 28 28" overflow="visible"><circle r="12" fill="#eeaa24" stroke="#2c1116"/><circle r="9" fill="none" stroke="#2c1116" stroke-width=".7"/><path d="M0-8 4.7 6.5-7.6-2.5H7.6L-4.7 6.5Z" fill="#c8321f" stroke="#2c1116" stroke-width=".7" stroke-linejoin="round"/></symbol>
+<symbol id="s2" viewBox="-14 -14 28 28" overflow="visible"><path d="M0-15 2.6-11V5H-2.6V-11Z" fill="#cfd9e2" stroke="#2c1116"/><path d="M0-13V5" stroke="#2a5a94"/><path d="M-8 4H8V7H-8Z" fill="#eeaa24" stroke="#2c1116" stroke-width=".8"/><path d="M-1.6 7H1.6V12H-1.6Z" fill="#c8321f" stroke="#2c1116" stroke-width=".8"/><circle cy="13" r="2" fill="#eeaa24" stroke="#2c1116" stroke-width=".8"/></symbol>
+<symbol id="s3" viewBox="-14 -14 28 28" overflow="visible"><path d="M-2.4 14-1.8-12Q0-16 1.8-12L2.4 14Z" fill="#a4571f" stroke="#2c1116"/><path d="M1-6Q9-13 10-5 6-1 1-2ZM-1 2Q-9-5-10 3-6 7-1 6Z" fill="#5c8a3a" stroke="#2c1116" stroke-width=".8"/></symbol>
+<symbol id="back" viewBox="0 0 100 170"><rect width="100" height="170" rx="7" fill="#fffaf0"/><rect x="5" y="5" width="90" height="160" rx="4" fill="#2a4f86"/><path d="M50 12 88 85 50 158 12 85Z" fill="none" stroke="#f3b93b" stroke-width="1.5"/><path d="M50 30 78 85 50 140 22 85Z" fill="#c8321f"/><circle cx="50" cy="85" r="15" fill="#f3b93b"/><path d="M57 76A12 12 0 1 0 57 94 9.500 9.500 0 1 1 57 76Z" fill="#2c1116"/><g fill="#f3b93b"><circle cx="16" cy="18" r="4"/><circle cx="84" cy="18" r="4"/><circle cx="16" cy="152" r="4"/><circle cx="84" cy="152" r="4"/></g></symbol>
+</defs></svg>
+<div class="app-bar"><h1 data-t="t">Giải bài Tarot</h1><nav class="tabs"><a href="#trai-bai" data-t="read">Trải bài</a><a href="#tra-cuu" data-t="lib">78 lá bài</a><a href="#nhat-ky" data-t="log">Nhật ký</a></nav><select id="lang"></select></div>
+<div id="v-trai-bai">
+<section class="table"><div class="set">
+<label><span data-t="lsp">Kiểu trải bài</span><select id="sp"></select></label>
+<label><span data-t="ltp">Khía cạnh cần đọc</span><select id="tp"></select></label>
+<label class="q"><span data-t="lq">Câu hỏi của bạn</span><input type="text" id="q" maxlength="200" dir="auto"></label></div>
+<div class="row opts"><label class="chk"><input type="checkbox" id="rev" checked><span data-t="rev">Dùng lá ngược</span></label><label class="chk"><input type="checkbox" id="mode"><span data-t="real">Tôi dùng bộ bài thật, chỉ cần giải</span></label></div>
+<p id="about"></p><div id="stage"></div>
+<div id="auto"><div class="row mid"><button type="button" class="go" id="one" data-t="one">Rút một lá</button><button type="button" id="all" data-t="all">Rút hết</button><button type="button" id="shuf" data-t="shuf">Xáo lại</button><span id="left" role="status"></span></div>
+<div id="fan" aria-hidden="true"></div><p class="tip" data-t="tip"></p></div>
+<div id="man" hidden></div></section>
+<section id="rsec" hidden><h2 id="rh" dir="auto"></h2><div id="rd"></div></section>
+<section id="ssec" hidden><h2 data-t="sum"></h2><div id="sum"></div><div class="row"><button type="button" class="go" id="save" data-t="save"></button><button type="button" id="copy" data-t="copy"></button><span id="msg" role="status"></span></div><p class="tip foot" data-t="note"></p></section>
+</div>
+<div id="v-tra-cuu" hidden><h2 data-t="libt"></h2><div class="flt"><input type="search" id="ls"><select id="lf"></select></div><div id="lib"></div><p id="none" data-t="none" hidden></p></div>
+<div id="v-nhat-ky" hidden><h2 data-t="logt"></h2><p id="where" class="pos"></p><div id="log"></div></div>
+<dialog id="dlg"></dialog>

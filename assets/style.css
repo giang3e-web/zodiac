@@ -1,22 +1,23 @@
-/* Tarot & Hoàng Đạo — giao diện chung. Không dùng thư viện hay phông chữ bên ngoài. */
+/* Tarot & Hoàng Đạo — giao diện chung. Không dùng thư viện; phông chữ lưu kèm trong assets/fonts. */
+@import url("fonts/fonts.css");
 :root {
-  --bg: #120f1f;
-  --bg-2: #1b1730;
-  --panel: #221d3a;
-  --line: #3a3360;
-  --text: #ece8f7;
-  --muted: #b3abd0;
-  --gold: #e8c46a;
-  --gold-2: #f4dc9a;
-  --fire: #f08a5d;
-  --water: #5fb3e6;
-  --air: #c9b8ff;
-  --earth: #8fcf8b;
-  --up: #8fd6a9;
-  --down: #f2a0a0;
+  --bg: #6d1524;
+  --bg-2: #520d19;
+  --panel: #7d1c2d;
+  --line: #a54a58;
+  --text: #fdeee4;
+  --muted: #eec3b6;
+  --gold: #f3b93b;
+  --gold-2: #ffd97f;
+  --fire: #ffa07a;
+  --water: #8fcdf5;
+  --air: #dccfff;
+  --earth: #aee0a4;
+  --up: #a5e3ba;
+  --down: #ffb9b0;
   --radius: 14px;
-  --font: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
-  --serif: Georgia, "Times New Roman", "Noto Serif", serif;
+  --font: "Be Vietnam Pro", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --serif: "Yeseva One", Georgia, "Times New Roman", "Noto Serif", serif;
 }
 * { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; }
@@ -26,7 +27,7 @@ body {
   font-size: 17px;
   line-height: 1.65;
   color: var(--text);
-  background: radial-gradient(1200px 600px at 80% -10%, #2c2352 0%, transparent 60%), var(--bg);
+  background: var(--bg);
   min-height: 100vh;
 }
 a { color: var(--gold-2); text-underline-offset: 3px; }
@@ -38,14 +39,14 @@ h1 .en { display: block; font-size: 0.5em; color: var(--muted); font-family: var
 h2 { font-size: 1.35rem; margin: 0 0 0.5em; color: var(--gold-2); }
 .h-small { font-size: 1rem; margin: 1em 0 0.4em; color: var(--gold-2); font-family: var(--font); }
 p { margin: 0 0 0.8em; }
-.lead { font-size: 1.08rem; color: #ddd6f3; max-width: 72ch; }
+.lead { font-size: 1.08rem; color: #fbe3d6; max-width: 72ch; }
 .note { color: var(--muted); font-size: 0.9rem; }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-.skip { position: absolute; left: -999px; top: 0; background: var(--gold); color: #000; padding: 8px 12px; z-index: 10; }
-.skip:focus { left: 8px; }
+.skip { position: absolute; inset-inline-start: -999px; top: 0; background: var(--gold); color: #000; padding: 8px 12px; z-index: 10; }
+.skip:focus { inset-inline-start: 8px; }
 
 .wrap { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
-.site-header { border-bottom: 1px solid var(--line); background: rgba(18, 15, 31, 0.85); backdrop-filter: blur(6px); position: sticky; top: 0; z-index: 5; }
+.site-header { border-bottom: 1px solid var(--line); background: rgba(77, 12, 24, 0.94); backdrop-filter: blur(6px); position: sticky; top: 0; z-index: 5; }
 .header-inner { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; padding-top: 10px; padding-bottom: 10px; }
 .brand { display: flex; align-items: center; gap: 8px; color: var(--gold); text-decoration: none; font-family: var(--serif); font-size: 1.2rem; font-weight: 600; }
 .brand-icon { width: 22px; height: 26px; }
@@ -95,8 +96,8 @@ main { padding-bottom: 40px; }
 .tile {
   display: flex; flex-direction: column; align-items: center; text-align: center; gap: 4px;
   aspect-ratio: 5 / 8; padding: 14px 10px; border-radius: 12px; text-decoration: none; color: var(--text);
-  background: linear-gradient(160deg, var(--bg-2), #15122a);
-  border: 1px solid var(--line); box-shadow: inset 0 0 0 4px #15122a, inset 0 0 0 5px color-mix(in srgb, var(--el) 45%, transparent);
+  background: linear-gradient(160deg, var(--bg-2), #430913);
+  border: 1px solid var(--line); box-shadow: inset 0 0 0 4px #430913, inset 0 0 0 5px color-mix(in srgb, var(--el) 45%, transparent);
   transition: transform 0.15s ease, border-color 0.15s ease;
 }
 a.tile:hover { transform: translateY(-3px); border-color: var(--el); color: #fff; }

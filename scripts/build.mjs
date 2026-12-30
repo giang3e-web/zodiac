@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // Tạo toàn bộ trang HTML tĩnh của website từ dữ liệu trong thư mục data/.
 // Chạy: node scripts/build.mjs   (chỉ cần khi sửa nội dung; người xem không cần chạy)
-import { mkdirSync, writeFileSync, rmSync } from 'node:fs';
+import { mkdirSync, writeFileSync, readFileSync, rmSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import {
@@ -35,12 +35,11 @@ function rel(depth) {
 const cardHref = (c, depth) => `${rel(depth)}tarot/${c.id}.html`;
 const signHref = (s, depth) => `${rel(depth)}cung-hoang-dao/${s.id}.html`;
 
-function layout({ title, description, depth, body, active }) {
+function layout({ title, description, depth, body, active, head = '', foot = '' }) {
   const r = rel(depth);
   const nav = [
     ['home', 'index.html', 'Trang chủ'],
     ['tarot', 'tarot/index.html', '78 lá Tarot'],
-    ['reading', 'trai-bai/index.html', 'Trải bài'],
     ['guide', 'tarot/huong-dan.html', 'Hướng dẫn đọc bài'],
     ['zodiac', 'cung-hoang-dao/index.html', '12 cung Hoàng đạo'],
     ['compat', 'cung-hoang-dao/tuong-hop.html', 'Độ hợp'],
@@ -54,7 +53,7 @@ function layout({ title, description, depth, body, active }) {
 <title>${esc(fullTitle)}</title>
 <meta name="description" content="${esc(description)}">
 <link rel="stylesheet" href="${r}assets/style.css">
-<link rel="icon" href="${r}assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="${r}assets/favicon.svg" type="image/svg+xml">${head}
 </head>
 <body>
 <a class="skip" href="#main">Bỏ qua, vào nội dung</a>
@@ -75,7 +74,7 @@ ${body}
     <p>Nội dung được viết riêng cho trang này, dựa trên bộ bài Rider‑Waite‑Smith và hệ tương ứng của Golden Dawn.</p>
   </div>
 </footer>
-<script src="${r}assets/site.js"></script>
+<script src="${r}assets/site.js"></script>${foot}
 </body>
 </html>
 `;
@@ -444,36 +443,37 @@ ${SIGNS.map((a, i) => `<tr><th scope="row"><a href="${a.id}.html">${a.symbol}&#x
 }
 
 // ---------- Trang chủ ----------
+const LANGS = ['vi', 'en', 'ko', 'ja', 'zh', 'ar', 'fr'];
 function homePage() {
   const depth = 0;
-  const majors = DECK.filter((c) => c.arcana === 'major');
-  const deckData = DECK.map((c) => ({ n: c.name.vi, h: cardHref(c, depth) }));
-  const body = `<section class="hero">
-  <h1>Tarot &amp; 12 cung Hoàng đạo</h1>
-  <p class="lead">Ý nghĩa đầy đủ của 78 lá bài Tarot và 12 cung Hoàng đạo bằng tiếng Việt: xuôi, ngược, tình yêu, công việc, lời khuyên, độ hợp và những lá bài gắn với từng cung.</p>
-  <div class="hero-actions">
-    <a class="btn" href="trai-bai/index.html">Trải bài và xem lời giải</a>
-    <a class="btn btn-ghost" href="tarot/index.html">Xem 78 lá Tarot</a>
-    <a class="btn btn-ghost" href="cung-hoang-dao/index.html">Xem 12 cung Hoàng đạo</a>
-    <button type="button" class="btn btn-ghost" data-random>Rút một lá cho hôm nay</button>
-  </div>
-  <script type="application/json" data-deck>${json(deckData)}</script>
-</section>
-${signFinder(depth)}
-<section class="group"><h2>12 cung Hoàng đạo</h2>
+  const app = readFileSync(join(ROOT, 'templates/trai-bai.tmpl'), 'utf8');
+  const body = `<div id="app">
+${app}</div>
+<div id="zodiac">
+<section><h2 data-t="zt">12 cung Hoàng đạo</h2><p data-t="zn">Chọn một cung để đọc tính cách, tình yêu, công việc và các lá Tarot tương ứng.</p>
+<div data-vi>${signFinder(depth)}</div>
 <div class="sign-grid">
 ${SIGNS.map((s) => signTile(s, depth)).join('\n')}
 </div></section>
-<section class="group"><h2>22 lá Ẩn Chính</h2>
-<p>Hành trình của Chàng Khờ, từ khởi đầu hồn nhiên đến sự trọn vẹn. <a href="tarot/index.html">Xem cả 56 lá Ẩn Phụ</a>.</p>
-<div class="tiles">
-${majors.map((c) => cardTile(c, depth)).join('\n')}
-</div></section>
-<section class="grid-2">
+<section class="grid-2" data-vi>
   <div class="panel"><h2>Mới làm quen với Tarot?</h2><p>Tìm hiểu cấu trúc bộ bài, bốn chất, ý nghĩa các con số và cách đọc một lượt bài trong <a href="tarot/huong-dan.html">hướng dẫn đọc bài</a>.</p></div>
   <div class="panel"><h2>Hai cung có hợp nhau?</h2><p>Xem <a href="cung-hoang-dao/tuong-hop.html">bảng độ hợp</a> giữa 12 cung theo góc chiếu và nguyên tố.</p></div>
-</section>`;
-  return layout({ title: SITE, description: 'Ý nghĩa 78 lá bài Tarot và 12 cung Hoàng đạo bằng tiếng Việt.', depth, body, active: 'home' });
+</section>
+</div>`;
+  const head = '\n<link rel="stylesheet" href="assets/reading.css">' + LANGS.map((l) => `\n<link rel="alternate" hreflang="${l}" href="https://giang3e-web.github.io/zodiac/?lang=${l}">`).join('');
+  const foot = '\n<script>window.TAROT = {};</script>' + LANGS.map((l) => `\n<script src="assets/lang/${l}.js"></script>`).join('') + '\n<script src="assets/lang/chi-tiet.js"></script>\n<script src="assets/reading.js"></script>';
+  return layout({ title: 'Giải bài Tarot', description: 'Rút bài và giải bài Tarot chi tiết bằng 7 ngôn ngữ, tra cứu 78 lá và 12 cung Hoàng đạo.', depth, body, active: 'home', head, foot });
+}
+
+/** Luận giải mở rộng cho ứng dụng trải bài, lấy từ data/ (bản đầy đủ chỉ có tiếng Việt). */
+function detailData() {
+  const detail = { vi: {}, en: {} };
+  for (const c of DECK) {
+    const { image, journey, love, work, advice } = c.extra;
+    detail.vi[c.id] = { upright: c.upright.vi, reversed: c.reversed.vi, love, work, advice, image, journey };
+    detail.en[c.id] = { upright: c.upright.en, reversed: c.reversed.en };
+  }
+  return `// Tạo bởi scripts/build.mjs, đừng sửa trực tiếp.\nTAROT.detail = ${JSON.stringify(detail)};\n`;
 }
 
 // ---------- Ghi ra đĩa ----------
@@ -486,6 +486,7 @@ function write(path, html) {
 rmSync(join(ROOT, 'tarot'), { recursive: true, force: true });
 rmSync(join(ROOT, 'cung-hoang-dao'), { recursive: true, force: true });
 write('index.html', homePage());
+write('assets/lang/chi-tiet.js', detailData());
 write('tarot/index.html', tarotIndex());
 write('tarot/huong-dan.html', guidePage());
 for (const c of DECK) write(`tarot/${c.id}.html`, cardPage(c));
